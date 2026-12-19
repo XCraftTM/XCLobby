@@ -1,0 +1,7 @@
+name: XCLobby
+version: '${version}'
+main: dev.xcrafttm.xclobby.XCLobbyPlugin
+api-version: '26.3'
+author: XCraftTM
+description: Modern Paper/Purpur lobby system with live Velocity Server-Switcher and Calagopus Panel API integration
+website: https://github.com/XCraftTM/XCLobby
