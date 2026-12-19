@@ -18,7 +18,7 @@ Modern, lightweight Lobby system for **Paper / Purpur / Leaf 26.3+ (Java 25)**, 
 - **Lobby Protection & Spawn**:
   - Configurable spawn teleport on join & void fall (`y < void-y`)
   - Adventure mode, full health/food, silent join/quit, customizable welcome title + sound
-  - Protects against damage, hunger, block break/place, item drop/pickup/craft/consume, inventory movement, and mob spawning (bypassed in Creative mode or with `xclobby.bypass.build`)
+  - Protects against damage, hunger, block break/place, item drop/pickup/craft/consume, inventory movement/dragging, and mob spawning (bypassed only in Creative mode)
 - **Commands**:
   - `/fly` — toggle flight with upward boost
   - `/fix` — reset hotbar, gamemode, health/food, and teleport to spawn
@@ -33,7 +33,6 @@ Modern, lightweight Lobby system for **Paper / Purpur / Leaf 26.3+ (Java 25)**, 
 | `xclobby.command.fix` | Use `/fix` |
 | `xclobby.admin.setspawn` | Use `/setspawn` |
 | `xclobby.admin.reload` | Use `/xclobby reload` |
-| `xclobby.bypass.build` | Bypass lobby build/inventory protection outside Creative mode |
 | `xclobby.server.manage` | Start and stop any Calagopus-linked server from the GUI |
 | `xclobby.server.start.<id>` | Start a specific server from the GUI |
 | `xclobby.server.stop.<id>` | Stop a specific server from the GUI |

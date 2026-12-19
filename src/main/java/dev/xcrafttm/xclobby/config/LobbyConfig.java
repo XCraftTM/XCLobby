@@ -24,7 +24,7 @@ public class LobbyConfig extends OkaeriConfig {
     }
 
     @CustomKey("config-version")
-    public String configVersion = "1.0.0";
+    public String configVersion = "1.0.1";
 
     @Comment("Lobby spawn location. Can also be set in-game via /setspawn.")
     @CustomKey("spawn")
@@ -34,7 +34,7 @@ public class LobbyConfig extends OkaeriConfig {
     @CustomKey("join")
     public JoinSection join = new JoinSection();
 
-    @Comment("Lobby protection rules (bypassed in Creative mode or with xclobby.bypass.build).")
+    @Comment("Lobby protection rules (bypassed only in Creative mode).")
     @CustomKey("protection")
     public ProtectionSection protection = new ProtectionSection();
 

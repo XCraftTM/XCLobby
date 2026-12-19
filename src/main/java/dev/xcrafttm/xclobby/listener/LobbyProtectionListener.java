@@ -18,6 +18,7 @@ import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.inventory.CraftItemEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
@@ -33,7 +34,7 @@ public final class LobbyProtectionListener implements Listener {
     }
 
     private boolean isExempt(Player player) {
-        return player.getGameMode() == GameMode.CREATIVE || player.hasPermission("xclobby.bypass.build");
+        return player.getGameMode() == GameMode.CREATIVE;
     }
 
     @EventHandler
@@ -120,6 +121,18 @@ public final class LobbyProtectionListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onInventoryClick(InventoryClickEvent event) {
+        if (event.isCancelled()) {
+            return;
+        }
+        if (this.plugin.config().protection.disableInventoryMove
+            && event.getWhoClicked() instanceof Player player
+            && !this.isExempt(player)) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onInventoryDrag(InventoryDragEvent event) {
         if (event.isCancelled()) {
             return;
         }
